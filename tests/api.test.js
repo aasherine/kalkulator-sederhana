@@ -14,6 +14,24 @@ afterAll(() => {
 });
 
 describe("Integration Test - API Endpoints", () => {
+  test("GET / menampilkan kalkulator sederhana", async () => {
+    const response = await fetch(`${baseUrl}/`);
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(html).toContain("<title>Kalkulator Sederhana</title>");
+    expect(html).toContain('src="/calculator.js"');
+  });
+
+  test("GET /calculator.js menyajikan aplikasi kalkulator", async () => {
+    const response = await fetch(`${baseUrl}/calculator.js`);
+    const script = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("javascript");
+    expect(script).toContain("calculateResult");
+  });
+
   test("POST /api/estimate-appliances mengembalikan status 200 dan breakdown valid", async () => {
     const response = await fetch(`${baseUrl}/api/estimate-appliances`, {
       method: "POST",
