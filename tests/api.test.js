@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeAll, afterAll } from "bun:test";
-import { createServer } from "../server.js";
+import { createServer } from "../src/server-app.js";
 
 let server;
 let baseUrl;
